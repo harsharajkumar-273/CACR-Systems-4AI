@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Large, re-creatable data (52 MB; recreate with: python3 scripts/fetch_wikipedia.py)
+data/
+
+# Colab upload bundle (12 MB; rebuild with scripts/make_colab_bundle.sh)
+colab/cacr_colab_bundle.zip
+
+# Runtime artifacts
+*.jsonl
+results/
+.claude/
