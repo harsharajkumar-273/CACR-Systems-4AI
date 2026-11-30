@@ -103,7 +103,9 @@ class HFBackend:
                     if key in self.kv:
                         continue
                     c = copy.deepcopy(cache)
-                    c.crop(bounds[j - 1])
+                    # negative arg = "remove this many tokens": accepted by old and new transformers alike
+                    # (new versions reject a positive absolute length)
+                    c.crop(bounds[j - 1] - c.get_seq_length())
                     self.kv[key] = (c, bounds[j - 1])
                     self.kv_tokens += bounds[j - 1]
                 while self.kv_tokens > self.max_cache_tokens and self.kv:
